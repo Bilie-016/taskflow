@@ -213,7 +213,7 @@ const filteredTasks = tasks.filter(task => {
         <section className="welcome-section">
           <div>
             <p className="eyebrow">YOUR WORKSPACE</p>
-            <h1>Good evening!</h1>
+            <h1>Hi there!</h1>
             <p className="welcome-text">
               Here's an overview of your productivity.
             </p>
