@@ -81,10 +81,52 @@ taskflow/
 │   ├── .env
 │   ├── server.js
 │   └── package.json
-│
+├── screenshots/
 ├── .gitignore
 └── README.md
 ```
+
+## Screenshots
+
+### TaskFlow Dashboard
+![TaskFlow Dashboard](./screenshots/Dashboard.png)
+
+### Task List
+![Task List](./screenshots/All_Tasks.png)
+
+### Overdue Task Tracking
+![Overdue Task Tracking](./screenshots/Filter_By_Overdue.png)
+
+### TaskFlow Update Status
+![TaskFlow Update Status](./screenshots/Status_Dropdown.png)
+
+### Task Filtering
+![Task Filter By Search Bar](./screenshots/Search_Function_For_Filtering.png)
+
+### Task Filtering
+![Task Filter By Status Completed](./screenshots/Filter_By_Completed.png)
+
+### Task Filtering
+![Task Filter By Status In Progress](./screenshots/Filter_By_InProgress.png)
+
+### Task Filtering
+![Task Filter By Status Overdue](./screenshots/Filter_By_Overdue.png)
+
+### Task Filtering
+![Task Filter By Status To do](./screenshots/Filter_By_ToDo.png)
+
+### TaskFlow Create Task
+![TaskFlow Create Task](./screenshots/After_Clicking_Create_Task_Button.png)
+
+### TaskFlow Create New Task
+![TaskFlow Create New Task](./screenshots/Creating_New_Task.png)
+
+
+### New Task Added And Stats Updated
+![New Task Added And Stats Updated](./screenshots/Task_Added_And_Stats_Updated.png)
+
+### Mark Task Completed
+![Mark Task Completed](./screenshots/Mark_OrderFromTemu_Completed_And_Stats_Updated.png)
 
 ## Getting Started
 
