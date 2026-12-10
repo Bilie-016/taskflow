@@ -9,6 +9,7 @@ function App() {
   const [tasks, setTasks] = useState([])
   const [filter, setFilter] = useState('All')
   const [showForm, setShowForm] = useState(false)
+  const [searchTerm, setSearchTerm] = useState('')
 
   const [title, setTitle] = useState('')
   const [description, setDescription] = useState('')
@@ -18,17 +19,46 @@ function App() {
   const [error, setError] = useState('')
 
   const completedTasks = tasks.filter(
-    (task) => task.status === 'Completed'
-  ).length
+    task => task.status === 'Completed'
+).length
 
-  const pendingTasks = tasks.filter(
-    (task) => task.status !== 'Completed'
-  ).length
+const pendingTasks = tasks.filter(
+    task => task.status !== 'Completed'
+).length
 
-  const filteredTasks =
-    filter === 'All'
-      ? tasks
-      : tasks.filter((task) => task.status === filter)
+// Get today's date in YYYY-MM-DD format
+const now = new Date()
+const today = [
+    now.getFullYear(),
+    String(now.getMonth() + 1).padStart(2, '0'),
+    String(now.getDate()).padStart(2, '0')
+].join('-')
+
+// Count overdue tasks
+const overdueTasks = tasks.filter(task =>
+    task.dueDate &&
+    task.dueDate < today &&
+    task.status !== 'Completed'
+).length
+
+const filteredTasks = tasks.filter(task => {
+  const matchesStatus =
+      filter === 'All' ||
+      task.status === filter
+
+  const matchesOverdue =
+      filter === 'Overdue' &&
+      task.dueDate &&
+      task.dueDate < today &&
+      task.status !== 'Completed'
+
+  const matchesSearch =
+      task.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      (task.description || '').toLowerCase().includes(searchTerm.toLowerCase())
+
+  return (matchesStatus || matchesOverdue) && matchesSearch
+})
+
 
       
       const handleAddTask = async (e) => {
@@ -215,6 +245,12 @@ function App() {
             <p>Completed tasks</p>
             <h2>{completedTasks}</h2>
           </div>
+
+          <div className="stat-card">
+    <span className="stat-icon red">!</span>
+    <p>Overdue tasks</p>
+    <h2>{overdueTasks}</h2>
+</div>
         </section>
 
         {showForm && (
@@ -293,23 +329,31 @@ function App() {
               <p>Manage and track your daily activities.</p>
             </div>
           </div>
+          <div className="task-controls">
+    <input
+        type="text"
+        placeholder="Search tasks..."
+        value={searchTerm}
+        onChange={(event) => setSearchTerm(event.target.value)}
+        className="search-input"
+    />
 
-          <div className="filter-bar">
-            {['All', 'To Do', 'In Progress', 'Completed'].map(
-              (status) => (
+    <div className="filter-bar">
+    {['All', 'To Do', 'In Progress', 'Completed', 'Overdue'].map(
+            (status) => (
                 <button
-                  key={status}
-                  className={`filter-button ${
-                    filter === status ? 'selected' : ''
-                  }`}
-                  onClick={() => setFilter(status)}
+                    key={status}
+                    className={`filter-button ${
+                        filter === status ? 'selected' : ''
+                    }`}
+                    onClick={() => setFilter(status)}
                 >
-                  {status}
+                    {status}
                 </button>
-              )
-            )}
-          </div>
-
+            )
+        )}
+    </div>
+</div>
           <div className="task-list">
     {loading ? (
         <p>Loading tasks...</p>

@@ -8,7 +8,26 @@ function TaskCard({
     dueDate,
     onStatusChange,
     onDelete,
-  }) {
+  }) 
+  
+  {
+    const today = new Date()
+today.setHours(0, 0, 0, 0)
+
+const taskDueDate = dueDate
+    ? new Date(`${dueDate}T00:00:00`)
+    : null
+
+const isOverdue =
+    taskDueDate &&
+    taskDueDate < today &&
+    status !== 'Completed'
+
+const isDueToday =
+    taskDueDate &&
+    taskDueDate.getTime() === today.getTime() &&
+    status !== 'Completed'
+
     return (
       <article className="task-card">
         <div className="task-main">
@@ -19,11 +38,25 @@ function TaskCard({
   
             <p>{description || 'No description provided.'}</p>
   
-            {dueDate && (
-              <span className="due-date">
-                Due: {new Date(`${dueDate}T00:00:00`).toLocaleDateString()}
-              </span>
-            )}
+           {dueDate && (
+    <div className="due-date-container">
+        <span className="due-date">
+            Due: {taskDueDate.toLocaleDateString()}
+        </span>
+
+        {isOverdue && (
+            <span className="overdue-badge">
+                Overdue
+            </span>
+        )}
+
+        {isDueToday && (
+            <span className="due-today-badge">
+                Due today
+            </span>
+        )}
+    </div>
+)}
           </div>
   
           <div className="task-actions">
